@@ -35,3 +35,45 @@
 - Log technical metrics without recording private content by default. Never commit secrets, access tokens, private recordings, real calendar data, device identifiers, home network details or personal information.
 - Consult current official documentation and licenses before wiring hardware, using provider APIs, distributing model weights, or adopting third-party services. Do not assume ChatGPT subscriptions cover API usage.
 - Use only approved official integrations; do not automate personal messaging accounts through unsupported workarounds. This is not an emergency or medical monitoring device.
+
+## GitHub issues
+- Use a short, specific imperative title, e.g. `Implement speech-to-text adapter`.
+- Set labels, milestone, project status and blocking relationships in GitHub. Avoid repeating them in the description.
+- Focus on outcomes. Leave implementation decisions and learning discussions for chat. Omit generic checklists, file lists and time estimates.
+- Use the template below. Aim for 3–5 acceptance criteria. Consider splitting larger issues. Omit Notes when empty.
+
+```markdown
+## Description
+
+<!-- Explain the desired outcome and why it matters in 1–3 sentences. -->
+
+## Acceptance criteria
+
+- [ ] <State one concrete, verifiable outcome per item.>
+
+## Notes
+
+<!-- Optional. Keep constraints, relevant references and applicable requirement IDs brief. -->
+```
+
+## Branches, commits and pull requests
+- For each issue that changes the repository, branch from `main` using `<type>/<issue-number>-<short-description>`, e.g. `feat/23-speech-to-text`. Open a focused PR back to `main`.
+- Keep commits atomic. Each commit should make one coherent change. Follow Conventional Commits with a short imperative subject, e.g. `feat: define speech recognition interface` or `test: cover empty audio input`.
+- Use the same title convention for PRs. Keep descriptions concise and avoid repeating the issue or commit history. Keep learning discussions in chat.
+- Use the template below. Omit Notes when empty. Replace `#N` with the issue number. Use `Refs #N` if the PR only addresses part of the issue.
+
+```markdown
+## Summary
+
+<!-- Explain what changed and why in 1–3 sentences. -->
+
+## Testing
+
+<!-- List checks performed, their results and any relevant gaps. -->
+
+## Notes
+
+<!-- Optional. Include up to three brief points about caveats or risks. -->
+
+Closes #N
+```
