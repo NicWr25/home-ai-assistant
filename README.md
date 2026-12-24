@@ -19,7 +19,6 @@ Troko ([trokotec.com](https://www.trokotec.com)) is a product inspiration only; 
 
 | File | Purpose |
 |---|---|
-| [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) | Starting instructions for Codex, scope and project state |
 | [AGENTS.md](AGENTS.md) | Persistent contributor and coding-agent rules |
 | [docs/PRODUCT.md](docs/PRODUCT.md) | Vision, users, scope, experience and product decisions |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Traceable requirements and acceptance criteria |

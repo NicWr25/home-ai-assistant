@@ -38,7 +38,6 @@ flowchart TD
 home-ai-assistant/
   AGENTS.md
   README.md
-  PROJECT_HANDOFF.md
   docs/adr/
   firmware/
   backend/
