@@ -24,10 +24,10 @@ Listed accessory price subtotal: USD 49, including optional LED; not a complete 
 - Verify voltage levels, supply/current budget, microphone and display interface specs, backlight requirements, I2S slot/sample configuration, amplifier output topology and speaker impedance/power. Do not connect a differential speaker output to ground unless the datasheet permits it.
 - Plan regulated power supplies, wiring, common ground where appropriate, strain relief, decoupling/thermal and acoustic isolation. Verify suitable permanent supplies for both units. Do not use exposed breadboard wiring for unattended household deployment.
 - Confirm sufficient storage/PSRAM for display, audio buffering, TLS, wake/VAD models and OTA partitions. Measure rather than assume.
-- RF-16 remains an MVP requirement. The inventory lists push buttons, with no confirmed maintained switch or hardware latch. For M1, verify the switch type and evaluate a maintained switch or equivalent hardware gate that stays muted through reboot and power cycling until physically released. Verify a clear indicator independent of application state.
+- RF-16 remains an MVP requirement. The inventory lists push buttons, with no confirmed maintained switch or hardware latch. During Hardware Bring-up, verify the switch type and evaluate a maintained switch or equivalent hardware gate that stays muted through reboot and power cycling until physically released. Verify a clear indicator independent of application state.
 - Enclosure, physical controls, microphone placement, speaker placement, sound quality and optional camera remain open.
 
-## Bring-up steps (M1, not executed)
+## Bring-up steps (pending)
 
 | Test | Evidence |
 |---|---|
@@ -41,7 +41,7 @@ Listed accessory price subtotal: USD 49, including optional LED; not a complete 
 | Local activation | Test Spanish wake detection and voice activity detection in representative environments. See [future offline commands](#future-offline-commands) for deferred work. |
 | Duplex and acoustics | Evaluate speaker-to-mic echo; test interruption and distance, decide if push-to-stop is needed initially |
 
-Do not assume far-field Alexa-grade pickup from one omnidirectional microphone. Enclosure acoustics, echo cancellation, wake reliability, and conversational interruption are explicit experiments. Record outcomes in docs or ADRs with sanitized logs and no private recordings. Build prototype A first, reproduce for B after successful bench checks and before M5 two-device validation. Complete deployment checks for both units before unattended use.
+Do not assume far-field Alexa-grade pickup from one omnidirectional microphone. Enclosure acoustics, echo cancellation, wake reliability, and conversational interruption are explicit experiments. Record outcomes in docs or ADRs with sanitized logs and no private recordings. Build prototype A first, reproduce for B after successful bench checks and before two-device validation. Complete deployment checks for both units before unattended use.
 
 ## Future offline alerts
 

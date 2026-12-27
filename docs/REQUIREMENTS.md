@@ -1,6 +1,6 @@
 # Requirements Baseline
 
-IDs preserve the conversation's initial numbering. Priorities: **MVP** = required by family deployment unless explicitly marked as an open decision, **Next** = follow-on capability, **Later** = deferred. The priorities do not require immediate implementation; milestone prerequisites take precedence. Acceptance criteria below are proposed testable interpretations of the agreed requirements, to be reviewed in M0.
+IDs preserve the conversation's initial numbering. Priorities: **MVP** = required by family deployment unless explicitly marked as an open decision, **Next** = follow-on capability, **Later** = deferred. The [Mac prototype](ROADMAP.md#first-working-version-on-the-mac) exercises shared behavior first. Hardware requirements remain in scope for the physical devices. Review the proposed acceptance criteria as each area is planned.
 
 ## Functional requirements
 

@@ -2,7 +2,7 @@
 
 A modular, voice-first physical AI assistant platform for two independent households. The first deployments are intended for the project owner and an older family member who wants an accessible alternative to interacting with a smartphone.
 
-**Status** — Pre-M0 planning. This project currently contains documentation only. The capabilities below are targets.
+**Status** — Planning and documentation only. The [first working version](docs/ROADMAP.md#first-working-version-on-the-mac) will use the Mac microphone and speakers for Spanish conversation, live search, alarms, reminders and Google Calendar. The Mac and future ESP32-S3 clients will share one backend API.
 
 ## Product direction
 
@@ -11,7 +11,7 @@ A modular, voice-first physical AI assistant platform for two independent househ
 - Voice access to live web search, alarms, reminders and calendars, then selective memory, home automation and music.
 - Remote administration, with privacy boundaries between households.
 - Replaceable local and remote AI providers, hybrid routing, and interchangeable text/audio conversation engines.
-- An independent custom model-serving service as an engineering and learning milestone; not a prerequisite for a usable assistant.
+- An independent inference service developed alongside the voice assistant and selectable through the backend. Other providers remain supported.
 
 Troko ([trokotec.com](https://www.trokotec.com)) is a product inspiration only; design original visuals, behavior, and implementation.
 
@@ -34,6 +34,6 @@ Troko ([trokotec.com](https://www.trokotec.com)) is a product inspiration only; 
 
 ## Getting started
 
-Start with the [family priorities](docs/PRODUCT.md#family-priorities), then review the [roadmap](docs/ROADMAP.md) and [open decisions](docs/OPEN_DECISIONS.md). Build and run instructions will follow implementation.
+Start with the [family priorities](docs/PRODUCT.md#family-priorities), then review the [work areas](docs/ROADMAP.md#work-areas) and [open decisions](docs/OPEN_DECISIONS.md). Build and run instructions will follow implementation.
 
-The intended repository is public and named `home-ai-assistant`. Code and documentation are in English. Both devices use Spanish exclusively for voice interaction, with a preference for Rioplatense Spanish. No real household data belongs in the repository.
+This repository is public. Code and documentation are in English. Both devices use Spanish exclusively for voice interaction, with a preference for Rioplatense Spanish. No real household data belongs in the repository.

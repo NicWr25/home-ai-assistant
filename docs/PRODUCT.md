@@ -29,13 +29,15 @@ The family MVP requires live web search (RF-18). Prioritize it over reminders an
 
 ## Scope
 
-**Conversational prototype (M3).** Start with button activation and spoken Spanish replies. Add follow-ups, wake-word activation, animated states and interruption. Measure natural voice interruption separately from explicit stop controls.
+**Mac prototype.** Use the Mac microphone and speakers to talk to the assistant in Spanish, ask follow-ups and interrupt replies. Run the everyday tasks above through the shared backend, including connected alerts. Integrate our own inference service as a selectable provider. See the [first demonstration](ROADMAP.md#first-working-version-on-the-mac).
 
-**Personal MVP (M4).** Add live search, alarms, reminders, Google Calendar, volume and physical microphone mute. Both MVPs require internet access and a reachable backend. Alerts can be missed during an outage.
+**Physical prototype.** Connect the ESP32-S3 to the same API. Start with button activation, then verify wake-word activation, animated states, follow-ups and interruption on hardware. Measure natural voice interruption separately from explicit stop controls.
+
+**Personal MVP.** Verify live search, alarms, reminders and Google Calendar on the physical device, together with volume controls and physical microphone mute. Both MVPs require internet access and a reachable backend. Alerts can be missed during an outage.
 
 **Future offline operation (RF-31).** Defer all disconnected use, including commands, stored prompts, local scheduling and reminder playback. See [future offline operation](ARCHITECTURE.md#future-offline-operation).
 
-**Family MVP (M6).** Deliver the personal functions in both homes with independent identities, settings and accounts. Verify the family tasks and remote support before unattended use. The timing of a second calendar provider remains open under OD-09.
+**Family MVP.** Deliver the personal functions in both homes with independent identities, settings and accounts. Verify the family tasks and remote support before unattended use. The timing of a second calendar provider remains open under OD-09.
 
 **Next:** persistent selective memory, home automation, music, recurring schedules and personalization.
 
@@ -46,7 +48,7 @@ The family MVP requires live web search (RF-18). Prioritize it over reminders an
 **Not planned initially:** model training, custom GPU kernels, independent product forks, general surveillance, always-on cloud audio, unsolicited social conversations, emergency/medical monitoring, multi-user voice identification.
 
 ## Experience
-- Spanish is the only supported spoken language in both households. Prefer Rioplatense vocabulary and pronunciation. Verify recognition with both intended speakers.
+- Spanish is the only supported spoken language on every client. Prefer Rioplatense vocabulary and pronunciation. Verify recognition with both intended speakers.
 - Wake word or button starts a session; no repeated wake word within the active conversation. Provide clear listening/processing/speaking feedback and a way to end the session.
 - Use the small display exclusively for an animated face whose expressions communicate device states. Use Troko as a style reference and design original artwork and animations. Speak answers, confirmations and instructions so everyday tasks require no reading.
 - States: idle, listening, processing, speaking, offline, microphone muted, and recoverable error. Offline and muted may be flags alongside other states; do not rely on color alone.

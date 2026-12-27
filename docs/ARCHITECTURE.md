@@ -6,6 +6,7 @@ Agreed: modular, provider-neutral platform, hybrid local/cloud AI, shared physic
 
 ```mermaid
 flowchart TD
+  MAC[Mac voice client] -->|Secure session and events| B
   A[ESP32 device A] -->|Secure session and events| B[Backend API and device gateway]
   C[ESP32 device B] -->|Secure session and events| B
   W[Admin web] -->|Authenticated admin API| B
@@ -23,10 +24,17 @@ flowchart TD
   D --> K[External calendar / IoT / web / music adapters]
 ```
 
+## First client on the Mac
+
+The Mac client and backend can run on the same computer during development. Use the same authenticated, streaming API intended for the ESP32-S3 from the first conversation. Keep microphones, speakers and interaction controls behind client-specific code. A terminal interface is an option. Client language, transport and permanent hosting remain open.
+
+For example, when the user says “Recordame llamar a las cinco”, the client streams audio to the backend. The conversation engine interprets the request. The backend resolves ambiguity, checks permissions and saves the reminder before confirming it in Spanish. At delivery time the backend sends the alert to the connected client and tracks acknowledgement. The client never needs calendar credentials or a local scheduler.
+
 ## Component boundaries
 
 | Component | Owns | Does not own |
 |---|---|---|
+| Mac client | Microphone capture, playback, start and interrupt controls, session events and alert acknowledgements | Provider SDKs, tool execution, schedules or persistent assistant state |
 | Firmware | Audio capture/playback, local wake and button, display, volume, mute, device identity, network and reconnection | LLM reasoning, external API secrets, global user memory |
 | Backend | Authentication, conversation/session orchestration, routing policies, tool registry, validation, scheduler, profile, memory, external integrations, synchronization | Provider-specific implementation details in core domain |
 | Admin web | Authorized device settings, diagnostics, provider policies, integration setup and user privacy controls | Direct provider secrets in browser, unrestricted private conversations |
@@ -39,6 +47,7 @@ home-ai-assistant/
   AGENTS.md
   README.md
   docs/adr/
+  mac-client/
   firmware/
   backend/
   inference/
@@ -76,18 +85,21 @@ The planned backend will expose a provider-neutral calendar interface for readin
 
 ## Domain model (conceptual)
 
-User (identity independent from hardware) owns UserProfile, Memory, Integration and ScheduledEvent; User can have multiple Device registrations, one assigned primary user per device initially. Device has sessions/conversations and credentials; Conversation has ordered Messages or normalized turn records. ScheduledEvent distinguishes alarm, reminder and recurrence; calendar events are provider-authoritative where applicable, not silently duplicated as personal alarms. Integration credentials are encrypted and user-scoped. Separate operational state from semantic memory. Do not commit private sample data or freeze SQL schema until M0/M4 refinement.
+User (identity independent from hardware) owns UserProfile, Memory, Integration and ScheduledEvent; User can have multiple Device registrations, one assigned primary user per device initially. Device has sessions/conversations and credentials; Conversation has ordered Messages or normalized turn records. ScheduledEvent distinguishes alarm, reminder and recurrence; calendar events are provider-authoritative where applicable, not silently duplicated as personal alarms. Integration credentials are encrypted and user-scoped. Separate operational state from semantic memory. Do not commit private sample data or freeze SQL schema before the relevant domain and storage decisions.
+
+## Firmware decisions
+
+Use C++ with ESP-IDF and its integrated FreeRTOS. Build with CMake and Ninja through `idf.py`. Run host tests with Unity and CTest and device tests with ESP-IDF Unity. Evaluate ESP-SR or alternatives for Spanish wake detection and voice activity detection on hardware. Display library and toolchain versions remain open.
 
 ## Candidate technology stack
 
 | Area | Initial proposal | Alternative / validation |
 |---|---|---|
-| Firmware | C++ / ESP-IDF | ESP-SR or supported equivalent for wake/VAD/commands, validate Spanish; LVGL or direct display driver |
 | Backend | Python / FastAPI | Async streaming behavior and integration tests |
 | Database | PostgreSQL | SQLAlchemy + Alembic proposed; schema after domain design |
 | Admin | React + TypeScript | Scope UI to necessary operations |
 | Transport | WSS + HTTPS REST | Evaluate streaming, TLS, serialization, reconnection |
-| Test | Pytest, ESP-IDF Unity | Simulated device + hardware bench |
+| Backend tests | Pytest | Fake providers and shared client contract tests |
 | Infrastructure | Docker, GitHub Actions | Hardware-specific local runtimes may require native tooling |
 | AI | Ollama initially; Whisper-family STT; Piper or equivalent TTS | See AI.md and INFERENCE.md |
 
@@ -99,7 +111,7 @@ For each household, distinguish the device, a host on its home network, an owner
 
 ## Hosting options (not decided)
 
-- Use the MacBook Air for development and local inference experiments only. The Raspberry Pi 5 and Linux/NVIDIA PC are candidates for continuous operation. Hosting and inference placement for daily use remain open. Compare real RAM, GPU compatibility, power, thermals and concurrency.
+- Use the MacBook Air for the first voice client, backend development and local inference experiments. The Raspberry Pi 5 and Linux/NVIDIA PC are candidates for continuous operation. Hosting and inference placement for daily use remain open. Compare real RAM, GPU compatibility, power, thermals and concurrency.
 - Home/self-hosted: shared backend on an always-on host; private secure reachability from both locations; avoid direct unauthenticated port forwarding. Assess outage/power maintenance and backups.
 - Cloud: managed or VM backend plus self-hosted/cloud inference, paid only after approval.
 - Hybrid: keep application/backend or selected inference local, use permitted external API for difficult requests. Distinguish location of STT, LLM, TTS and application data; local LLM alone does not imply local audio.

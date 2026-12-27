@@ -15,6 +15,19 @@ Requirements are traceable to test cases and issues. Deterministic business rule
 | Performance | Device resource use, Wi-Fi loss, audio glitches, p50/p95 latency, model costs, concurrency, inference benchmarks |
 | Usability | Consent-based testing with target users, simple representative tasks, independently recover from errors |
 
+## Mac prototype checks
+
+Use synthetic audio and fake providers in CI. Run live microphone, speaker, search and calendar checks separately with explicit approval. Reuse the same session fixtures for the Mac and ESP32-S3 clients, including late audio after cancellation and duplicate alert acknowledgements.
+
+| Scenario | Evidence |
+|---|---|
+| Ask a question in Spanish, follow up and interrupt the reply | Hear a relevant follow-up answer. Playback and generation stop on cancellation. Record first-audio and interruption latency (AT-02). |
+| Ask for current information | Verify a dated answer and an honest response to a failed lookup (AT-16). |
+| Manage alarms, reminders and Google Calendar events | Check authorized reads and confirmed writes against stored state. Resolve ambiguous times, restart the backend and verify connected alerts without duplicate playback (AT-03, AT-04, AT-10). |
+| Select the independent inference service | Trace a token, measure streaming performance, cancel a request and repeat with another permitted provider using the same client (AT-11, AT-13). |
+
+Mark hardware-only checks as pending until run on the actual device. Mac results cannot establish wake accuracy, physical mute, power recovery or household usability.
+
 ## Initial acceptance suite
 
 | Test | Requirement(s) | Expected outcome |
@@ -49,5 +62,5 @@ Prepare a synthetic Spanish/Rioplatense evaluation corpus: simple facts, multi-t
 
 Use regression gates for exact policies and task score thresholds set after baseline measurements. Use fakes for regular CI; live providers only with owner authorization, capped spend, no real user data. Hardware and real user evaluation are opt-in manual gates. Do not conflate intent recognition with confirmed physical outcomes.
 
-## CI foundation (M0 candidate)
-Prepare checks relevant to introduced components: formatting/lint/type checks, unit tests, secret scanning, Markdown/link validation, reproducible builds and dependency/license review. Pin toolchain versions after selection. Never make hardware or paid-API tests required in ordinary CI. Report skipped checks and blockers.
+## CI foundation (Project Foundation)
+Run host firmware tests with Unity and CTest when firmware work starts. Reserve ESP-IDF Unity on-device checks for hardware runs. Prepare checks relevant to introduced components including formatting/lint/type checks, unit tests, secret scanning, Markdown/link validation, reproducible builds and dependency/license review. Pin toolchain versions after selection. Never make hardware or paid-API tests required in ordinary CI. Report skipped checks and blockers.

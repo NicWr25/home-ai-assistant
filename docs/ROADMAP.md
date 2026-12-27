@@ -1,54 +1,46 @@
 # Roadmap and Project Management
 
-The sequence below is proposed. The owner has no deadline or fixed weekly time commitment. Plan small increments around available time and review progress against working outcomes. M0 has not started.
+The first working assistant will run on the Mac. The ESP32-S3 clients will later use the same backend API. The two household devices remain the product goal.
 
-| Milestone | Scope | Exit gate |
+## First working version on the Mac
+
+Aim to demonstrate the following before January 4, 2027. This is a learning and delivery target. Individual milestones have no due dates.
+
+- **Conversation.** Speak Spanish into the Mac, hear a Spanish reply, ask a follow-up without reactivating and interrupt playback. Trace one turn through recognition, model inference, tool calls and speech synthesis.
+- **Everyday tasks.** Ask a time-sensitive question and verify the answer against a live source. Manage alarms, reminders and Google Calendar events by voice. Check the saved state and hear connected alerts. Exercise lookup failures, ambiguous dates and retries.
+- **Model inference.** Run our own inference service independently and select it through the backend. Trace one prompt through tokenization, embeddings, positional information, multi-head attention, logits and sampling. Compare prefill and decoding, then measure how KV caching and quantization affect latency and memory.
+
+Prioritize AI Platform, Model Inference and Assistant Features. Build only the parts of Project Foundation, Backend Core and Mac Client needed to run and test that flow. An existing provider can support conversation while the independent service takes shape. The two efforts can proceed in parallel.
+
+## Work areas
+
+[GitHub milestones](https://github.com/NicWr25/home-ai-assistant/milestones) group related work. Their order carries no scheduling meaning. Track actual dependencies between issues and use the [project board](https://github.com/users/NicWr25/projects/5) for status. An area may contribute to several product goals.
+
+| Milestone | Scope | Evidence of progress |
 |---|---|---|
-| M0 — Project Foundation | Review baseline, repo setup, license decision, docs, initial backlog, dev environment and CI/testing foundations | Owner approves plan and reviewed documentation, repo skeleton and reproducible initial checks; open decisions assigned to spikes |
-| M1 — Hardware Bring-up | Start a device simulator alongside bench work. Individually validate board, screen, mic, amp/speaker, controls including persistent hardware mute, network, local wake detection and voice activity detection | Simulator can exercise a basic interaction without hardware. Verified BOM and pinout, bench logs and safe integrated prototype; document Spanish/acoustics limits |
-| M2 — Device Connectivity | Secure device-server control/audio transport, simulator, reconnect and streaming | Bidirectional audio and state events reliably work; fault and authentication tests pass |
-| M3 — Conversational Prototype | Modular pipeline, initial local/open-weight model, sessions, visual state, button then wake-word, interruption | Spoken Spanish turns and follow-ups usable; interruption and latency measured; provider contracts validated |
-| M4 — Personal MVP | Live web search before reminders and calendar actions, alarms, volume/mute, backend scheduling and connected delivery | Verified spoken search results and outage handling (AT-16), connected alerts and reconnect tests; calendar adapter/integration and ambiguity tests |
-| M5 — Multi-device Platform | Independent user/device identities and data, admin, device-specific settings, hybrid router and budget controls | Both devices operate independently with isolation, allowed provider changes, remote diagnostics, configuration and owner alerts |
-| M6 — Family MVP and Home Deployment | Enclosure, power, signed update/recovery, monitoring and user acceptance | Automatic recovery and remote support verified (AT-17), safe unattended operation and consent/reliability review; older user can perform key tasks including live web search by voice (AT-14); owner authorizes deployment |
-| M7 — Advanced Integrations | Selective memory, personalization, recurring schedules, IoT, music, additional calendar providers, later official messaging and camera feasibility | Each optional capability has independently reviewed scope, integration permission, tests and documented limitations |
-| MI — Custom Inference Service | Independent pretrained model-serving API, adapter, benchmarking and runtime exploration | Reproducible inference service & benchmark; assistant integration optional and replaceable |
+| AI Platform | Spanish speech recognition, language models, speech synthesis, session context and tool requests. | A spoken follow-up works, cancellation stops stale audio and provider contract tests pass. Measure first-audio and interruption latency. |
+| Model Inference | Independent model serving, token generation, streaming and a replaceable backend adapter. | Trace a generated token, benchmark a licensed model against a baseline and switch providers without changing the client. |
+| Assistant Features | Live web search, alarms, reminders, Google Calendar and connected alerts. | Verify current answers and outages, confirmed writes, persistence and delivery without duplicates (AT-03, AT-04, AT-16). |
+| Mac Client | Microphone input, playback, session controls and alerts over the shared client API. | Start a conversation, interrupt a reply and hear a scheduled alert on the Mac without an ESP32. |
+| Backend Core | Authenticated client sessions, shared API, authorization, tool execution, persistence and scheduling. | Deny unauthorized actions, prevent duplicate writes and recover schedules after restart. |
+| Project Foundation | Repository structure, local setup, repeatable builds, checks, CI and license review. | A clean checkout can run the same checks locally and in CI without physical devices, private data or paid services. |
+| Hardware Bring-up | Verify components, pinout, power, audio, display, controls and network reachability on the bench. | Record safe bench results, local and remote connectivity measurements and hardware mute behavior across power cycles. |
+| Device Firmware | Shared ESP32-S3 firmware for audio, wake detection, controls and animated state feedback. | Verify Spanish activation, interruption, volume, mute and recognizable states on the physical device (AT-01, AT-02, AT-07). |
+| Device Connectivity | Connect ESP32-S3 clients to the same backend API, including streaming, authentication and recovery. | Verify bidirectional audio, session events, credential rejection and reconnect without duplicate effects (AT-05, AT-06). |
+| Device Management | Isolated household settings, provider policies, budgets, remote administration and diagnostics. | Change one device's settings without affecting another and verify remote fault reporting without disclosing private content. |
+| Deployment & Reliability | Hosting, enclosure, power, updates, monitoring, recovery and household validation. | Verify recovery, rollback, usability and unattended operation before owner-approved deployment (AT-14, AT-17). |
 
 ## Dependencies and release scope
 
-- M1 simulator work can proceed alongside hardware checks. M2 connects the simulator and device to the same protocol. Enforce device isolation from the first authenticated connection.
-- M3 starts with a configured pipeline. Apply privacy rules from the first request and enforce cost limits before any paid call, even before M5 routing.
-- M4 delivers Google Calendar through a shared interface. OD-09 tracks whether a second provider must be validated by M6 or can follow in M7. Only claim multi-provider support after validating a second provider.
-- M5 prepares both households for M6. M6 requires remote support, isolation and voice-only completion of the family tasks. Features marked Next can follow independently.
-- MI can start with owner approval after M3 provides a baseline. It never blocks M4–M6. Native realtime engines and semantic routing can follow the initial pipeline.
-- All offline features (RF-31) are deferred beyond both MVPs and have no assigned milestone. See [future offline operation](ARCHITECTURE.md#future-offline-operation).
+- Agree on shared session behavior before integrating clients. The transport remains open under OD-07. Apply authentication, isolation, privacy and budget checks from the first relevant request.
+- Prioritize live search over reminders and calendar actions. Use Google Calendar first. Resolve spoken access rules before private calendar operations and validate a second adapter before claiming multi-provider support (OD-26, OD-09).
+- The Mac demonstration does not validate physical controls, wake detection, acoustics or unattended delivery. Use the [hardware checks](HARDWARE.md) and [connectivity spike](https://github.com/NicWr25/home-ai-assistant/issues/1) to evaluate the devices and hosting options.
+- The [personal and family MVPs](PRODUCT.md#scope) retain their physical acceptance criteria. Neither depends on the custom inference service. Keep [offline operation](ARCHITECTURE.md#future-offline-operation) deferred beyond both MVPs. Later integrations remain in the product scope.
 
-## Learning objectives
+## GitHub workflow
 
-Use these examples to guide explanations during development. They add no release gates.
+Define issues with the owner as work is selected. Use the [issue and PR conventions](../AGENTS.md#github-issues). Check for duplicates before creating issues.
 
-- M1–M2: Trace microphone samples through buffering and transport to the backend. Identify where audio can be delayed or lost.
-- M3: Follow a Spanish utterance from audio to reply. Compare the roles of speech recognition, the language model and speech synthesis with a native speech-to-speech engine.
-- M4–M5: Follow a reminder request from model interpretation through authorization, storage and confirmation. Explain how routing affects quality, privacy, latency and cost.
-- M6–M7: Trace a failure during a household task and explain what the user experiences and how the system recovers.
-- MI: Trace a prompt through tokenization, prefill, next-token prediction, sampling and repeated decoding. Use benchmark results to explain how KV caching and quantization affect memory and speed.
+Backlog → Ready → In Progress → Review → Done
 
-## M0 initial backlog proposals
-Owner/Codex should refine and create only after authorization.
-
-| Issue draft | Acceptance criteria |
-|---|---|
-| M0-01 Baseline review | Recheck the pre-M0 review against subsequent changes and confirm outstanding decisions |
-| M0-02 Repository options / public-release safety | Verify existing local/remote state; agree license, visibility and safe public contents before publication |
-| M0-03 Project tracking | Define issue templates, milestone mapping, requirement IDs and GitHub Project workflow; verify available permissions |
-| M0-04 Architecture foundation | Review accepted principles and proposed stack, define component/module ownership and ADR convention |
-| M0-05 Local environment | Document prerequisites/toolchain candidates and how to reproduce initial checks; no paid setup without authorization |
-| M0-06 Testing/CI foundation | Establish minimal useful checks and fake-provider/test strategy; CI must not need devices or paid services |
-| M0-07 Hardware inventory spike plan | Confirm quantities, actual revision and datasheet needs; create planned bring-up tasks for M1, no wiring assumptions |
-| M0-08 AI/hosting spike plans | Define comparable provider, runtime and online Spanish speech benchmarks and decision criteria; cost/privacy constraints pending |
-| M0-09 Foundation review | Report completed actions, exact checks, skipped items and risks; wait for owner approval before M1 |
-
-## GitHub workflow (proposed)
-Issues contain a concise problem statement, linked RF/RNF/RA IDs (or engineering justification), scope, acceptance criteria, dependencies and test plan. Use milestones above and labels such as firmware/backend/ai/inference/admin/infra/docs, spike/bug/feature, privacy/security. Project columns: Backlog, Ready, In Progress, Review, Done. Do not open duplicate remote issues before inspecting existing state. Keep PRs focused, link issues, describe verification and risks. Prefer protected primary branch and checks if available and agreed.
-
-Definition of ready: clear scope, dependency and success criteria, unresolved risky assumptions assigned to spike. Definition of done: criteria evidenced, tests and docs updated, failures/skips disclosed, no secrets/private data, reviewer approval where required.
+Move work to Ready once scope, dependencies and success criteria are clear. Investigate risky assumptions with a focused spike. For Done, provide evidence for acceptance criteria, update affected tests and docs, report gaps and obtain any required review.

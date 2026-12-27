@@ -2,7 +2,7 @@
 
 ## Agreed goal
 
-Build an independent model-serving system for pretrained open-weight models as a learning and engineering milestone. It is not a requirement for the initial assistant MVP. Use existing runtimes for mathematical operations; do not train a model or write GPU kernels/Transformer runtime from scratch in the initial scope.
+Build an independent model-serving system for pretrained open-weight models alongside the Mac voice assistant. Integrating it as a selectable provider is a goal for the Mac demonstration. Both physical MVPs must also work with an alternative provider. Use existing runtimes for mathematical operations; do not train a model or write GPU kernels/Transformer runtime from scratch in the initial scope.
 
 The service is another LLM provider behind the router, alongside Ollama, self-hosted endpoints and commercial APIs. It can be deployed locally or remotely, tested independently, and reused by unrelated apps. Keep domain memory, household tools and device logic out of inference.
 
@@ -24,13 +24,15 @@ Proposed first learning runtime: PyTorch + Hugging Face Transformers with inspec
 
 Expose a documented subset of an OpenAI-style chat completions API (e.g. model listing, nonstreaming/streaming chat, normalized errors and documented capability metadata); not a claim of full compatibility. Verify current specification before declaring compatibility. Benchmark runner and assistant adapter should use the public contract. Define authentication, request IDs, maximum prompt/context/output tokens, sampling validation, cancellation, disconnect detection, deadlines, model availability and structured failure. Native tool calling may require a model-specific chat template/parser; test support separately, advertise capabilities honestly and never execute tool actions in the inference service.
 
-## Incremental implementation (after approval of this milestone)
-1. First use existing runtime (e.g. Ollama) to validate the assistant and collect a reproducible baseline.
-2. Load a small licensed model, tokenize with appropriate chat template, run deterministic generation and understand logits.
-3. Add generation settings, stopping, token streaming, error handling and cancellation; compare use of runtime generation vs educational loop.
-4. Deliver independent API and adapter contract tests; expose as selectable provider to router.
-5. Benchmark against Ollama and optimized runtimes; evaluate KV cache, quantization, concurrent requests, batching and performance.
-6. Document native/local vs container deployment constraints (including GPU acceleration), reproducible startup and measured trade-offs.
+## Incremental implementation
+
+Collect a reproducible baseline with an existing runtime (e.g. Ollama) in parallel with the following steps. The baseline is needed for comparison. Service development can start independently of the conversational prototype.
+
+1. Load a small licensed model, tokenize with appropriate chat template, run deterministic generation and understand logits.
+2. Add generation settings, stopping, token streaming, error handling and cancellation; compare use of runtime generation vs educational loop.
+3. Deliver independent API and adapter contract tests; expose as selectable provider to router.
+4. Benchmark against Ollama and optimized runtimes; evaluate KV cache, quantization, concurrent requests, batching and performance.
+5. Document native/local vs container deployment constraints (including GPU acceleration), reproducible startup and measured trade-offs.
 
 ## Benchmark plan
 

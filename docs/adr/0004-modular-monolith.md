@@ -8,6 +8,6 @@
 
 **Alternatives:** Per-feature microservices (operational complexity); unstructured single app (coupling, harder substitution).
 
-**Consequences:** Faster integrated tests and simpler deployment, with explicit module contracts. Requires discipline to avoid cross-module coupling. Validate actual streaming/concurrency and hosting constraints during M0/M2. Technology selections remain proposals.
+**Consequences:** Faster integrated tests and simpler deployment, with explicit module contracts. Requires discipline to avoid cross-module coupling. Validate actual streaming/concurrency and hosting constraints during Backend Core and Device Connectivity. Backend technology selections remain proposals.
 
-**Validation:** M0 architecture review; provider, domain and device integration tests.
+**Validation:** Project Foundation architecture review; provider, domain and device integration tests.
