@@ -15,6 +15,42 @@ A modular, voice-first physical AI assistant platform for two independent househ
 
 Troko ([trokotec.com](https://www.trokotec.com)) is a product inspiration only; design original visuals, behavior, and implementation.
 
+## Repository structure
+
+We add directories as work on each part of the monorepo begins.
+
+```text
+home-ai-assistant/
+├── admin-web/      # Web administration panel
+├── backend/        # Shared backend for voice clients and administration
+├── clients/
+│   ├── esp32/      # ESP32-S3 firmware
+│   └── macos/      # Swift voice client for macOS
+├── inference/      # Independent LLM inference service
+├── infra/          # Infrastructure and deployment configuration
+├── tests/          # Cross-component integration and end-to-end tests
+├── docs/           # Project documentation and architecture decisions
+└── .github/        # GitHub workflows and repository configuration
+```
+
+Place tests directly in `tests/` at the narrowest level that covers what they exercise — a module, a component or the whole repository. See [test placement](docs/TESTING.md#test-placement) for examples and [selective CI](docs/TESTING.md#ci-foundation-project-foundation) for the checks that apply to each pull request.
+
+## Development commands
+
+Each component will document its native setup, build, run and test commands in its own README. As these commands become available, we'll add shortcuts to a root `justfile` using [Just](https://just.systems/man/en/). You can work on any component without installing Just or the toolchains for other components.
+
+## Dependencies
+
+Declare all dependencies in each component's own manifests and document system prerequisites in its README. From a standalone copy of the component, developers must be able to install dependencies without files from the repository root or sibling components.
+
+## Tool versions
+
+Each component manages its toolchain with its ecosystem's native tools. Commit version declarations and applicable dependency lockfiles in the component directory so they travel with it if it moves to another repository. The root tracks versions only for shared tools such as Just. No universal version manager is required.
+
+For example, each Python component will pin its development interpreter in `.python-version`, declare supported Python versions and the required uv version in `pyproject.toml`, and commit its own `uv.lock`.
+
+CI reads the same version declarations as local development. Make upgrades explicit, update affected lockfiles and verify the component's checks from a clean checkout before merging.
+
 ## Documentation map
 
 | File | Purpose |

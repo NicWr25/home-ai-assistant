@@ -15,6 +15,19 @@ Requirements are traceable to test cases and issues. Deterministic business rule
 | Performance | Device resource use, Wi-Fi loss, audio glitches, p50/p95 latency, model costs, concurrency, inference benchmarks |
 | Usability | Consent-based testing with target users, simple representative tasks, independently recover from errors |
 
+## Test placement
+
+The parent of `tests/` determines the scope. Put test files directly in that directory without grouping them into subdirectories by test type. At the repository root, name each file after the components it connects or the user flow it exercises. Create directories as tests are added. The paths below illustrate the Python layout. Follow native test discovery conventions where a platform requires a different layout.
+
+| Scope | Example path | What the test verifies |
+|---|---|---|
+| Module unit | `inference/src/inference/sampling/tests/test_top_k.py` | Sampling excludes tokens outside the top k. |
+| Component integration | `inference/tests/test_generation.py` | The generation loop passes logits to the sampler and uses the selected token. |
+| Cross-component integration | `tests/test_backend_inference.py` | The backend can consume the inference service's response stream. |
+| System end-to-end | `tests/test_conversation.py` | A simulated voice client sends audio and receives a spoken reply. |
+
+For Python, make sure pytest collects both the module suites under `src/` and the component suite under `tests/`. Running only `pytest tests/` from a component skips its unit tests. Verify collection with `uv run pytest --collect-only` when adding a suite.
+
 ## Mac prototype checks
 
 For the first exchange, verify local wake detection, silence handling and Spanish playback across the [three hosts](adr/0005-prototype-hosting.md). Test quiet speech and mid-sentence pauses. Confirm that idle microphone audio stays on the client and that a PC outage cannot trigger an unapproved fallback. The checks below also cover later increments.

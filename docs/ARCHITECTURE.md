@@ -42,21 +42,13 @@ For example, when the user says “Recordame llamar a las cinco”, the client s
 | Admin web | Authorized device settings, diagnostics, provider policies, integration setup and user privacy controls | Direct provider secrets in browser, unrestricted private conversations |
 | Optional inference service | Model loading, tokenization, generation, streaming, resource controls, metrics | Assistant domain rules or household tools |
 
-## Suggested repository layout (not yet created)
+## Repository layout
 
-```text
-home-ai-assistant/
-  AGENTS.md
-  README.md
-  docs/adr/
-  mac-client/
-  firmware/
-  backend/
-  inference/
-  admin-web/
-  infra/
-  tests/            # cross-component integration/system tests
-```
+See the [repository structure](../README.md#repository-structure) for component directories and test placement.
+
+Each client, the admin panel, the backend and the inference service should be movable to separate repositories without source changes. Keep build configuration and component tests local to each component and follow the [tool version policy](../README.md#tool-versions). Integrate through documented APIs and avoid importing source from sibling components.
+
+Verify this boundary by building and testing a standalone copy of the component with its documented prerequisites. Shared CI workflows, root commands and cross-component tests may need adjustment after a split.
 
 Suggested backend organization: domain, application (conversation, memory, scheduling, integrations, tools), ports (conversation engine, STT, LLM, TTS, repositories), adapters (providers, pipeline, realtime, persistence, integrations), infrastructure/API, composition/configuration. Adopt only modules needed by initial work; avoid empty architectural scaffolding unless useful.
 

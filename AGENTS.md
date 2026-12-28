@@ -57,6 +57,7 @@
 ```
 
 ## Branches, commits and pull requests
+- For the Project Foundation milestone only, work directly on `main` unless a branch and PR are necessary, for example to test CI or comply with branch protection. For all other milestones, follow the standard workflow below.
 - For each issue that changes the repository, branch from `main` using `<type>/<issue-number>-<short-description>`, e.g. `feat/23-speech-to-text`. Open a focused PR back to `main`.
 - Keep commits atomic. Each commit should make one coherent change. Follow Conventional Commits with a short imperative subject, e.g. `feat: define speech recognition interface` or `test: cover empty audio input`.
 - Use the same title convention for PRs. Keep descriptions concise and avoid repeating the issue or commit history. Keep learning discussions in chat.
