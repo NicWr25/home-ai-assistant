@@ -68,12 +68,17 @@ Run these commands from the repository root.
 | Command | Purpose |
 |---|---|
 | `just` or `just --list` | List available recipes and their descriptions. |
-| `just check` | Run `check-diff` and `scan-secrets`. |
+| `just check` | Check local diffs, scan staged changes, validate documentation and test the CI logic. |
+| `just check-tools` | Verify the CI versions of Just, Gitleaks and Python. |
+| `just changes origin/main` | Preview checks selected by committed changes on the current branch. |
+| `just check-pr origin/main` | Scan commits on the branch and check the diff against the merge base. |
+| `just check-docs` | Check Markdown structure, local inline links and heading anchors in tracked files. |
+| `just test-ci` | Test the change selection and documentation checks. |
 | `just scan-secrets` | Run the pre-commit scan manually. |
 | `just scan-secrets-history` | Scan commits reachable from all locally available refs, including remote-tracking branches. |
 | `just check-diff` | Run `git diff --cached --check` and `git diff --check` to detect whitespace errors and conflict markers introduced by staged and unstaged changes. |
 
-Git skips untracked files in these checks. Stage new files before the final check.
+Use Python 3.13.5, Just 1.60.0 and Gitleaks 8.30.1 to reproduce CI. The Python checks use only the standard library. Stage new files before running `just check`. For a PR, fetch the base branch and run `just changes` and `just check-pr` with the base and optional head revision. Both default to `HEAD` for the head revision. See [selective CI](docs/TESTING.md#ci-foundation-project-foundation) for scope and limitations.
 
 As each component gains development commands, add a local `justfile` and expose it as a [module](https://just.systems/man/en/modules.html) from the root. For example, a future `inference/justfile` could expose `just test` inside the component and `just inference test` from the root. Document the underlying native commands in the component README so it remains usable without Just.
 

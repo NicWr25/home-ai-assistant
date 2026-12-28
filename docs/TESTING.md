@@ -78,4 +78,27 @@ Prepare a synthetic Spanish/Rioplatense evaluation corpus: simple facts, multi-t
 Use regression gates for exact policies and task score thresholds set after baseline measurements. Use fakes for regular CI; live providers only with owner authorization, capped spend, no real user data. Hardware and real user evaluation are opt-in manual gates. Do not conflate intent recognition with confirmed physical outcomes.
 
 ## CI foundation (Project Foundation)
-Use GitHub Actions with uv, pytest, Ruff and Pyright for Python. Run host firmware tests with Unity and CTest when firmware work starts. Reserve ESP-IDF Unity on-device checks for hardware runs. Prepare checks relevant to introduced components including formatting/lint/type checks, unit tests, secret scanning, Markdown/link validation, reproducible builds and dependency/license review. Pin toolchain versions after selection. Never make hardware or paid-API tests required in ordinary CI. Report skipped checks and blockers.
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pull requests to `main`. Use the same [Just commands](../README.md#development-commands) locally and in CI. Change detection and security run independently, even for documentation-only changes. Gitleaks scans the PR commits, including intermediate revisions. Git checks whitespace and conflict markers in the final diff from the merge base.
+
+The [selector](../scripts/changes.py) counts both paths of a rename. Shared or unknown paths select all components and documentation. Root tests select all cross-component suites. Component and suite names currently describe the planned coverage. As each suite becomes executable, connect it to the selector, add it to `CI Result` and cover its selection in [the CI tests](../tests/test_ci.py).
+
+The [documentation check](../scripts/check_docs.py) validates heading structure, closed code fences and local inline links, including Markdown anchors. It checks all tracked Markdown pages together so removing a heading can break a link from another page. It skips external URLs and does not implement the full GitHub Markdown grammar.
+
+| Change | Checks to run |
+|---|---|
+| Every pull request | Detect affected components and scan for secrets. |
+| Documentation | Validate Markdown and links. |
+| Component code, configuration or tests | Run the affected component's formatting, lint, type, build, unit and internal integration checks as applicable. Review dependency and license changes. |
+| Any participant in a cross-component integration or end-to-end flow | Run the corresponding integration and end-to-end suites, even if only one participant changed. |
+| Shared contracts, fixtures, build files, workflows or root tests | Run changed suites and all checks that depend on the changed files. |
+
+For example, a change to `inference/` selects its own checks, the backend–inference contract tests and affected conversation flows. Exercise the real request and response handling on both sides of the contract with a deterministic substitute for model execution. This catches incompatible response formats without loading a model.
+
+Use uv, pytest, Ruff and Pyright for Python. Run host firmware tests with Unity and CTest when firmware work starts. Keep on-device tests, GPU benchmarks and live provider checks opt-in. Required checks must run from a clean checkout without physical devices, private data or paid services.
+
+### Merge requirements
+
+Require a single aggregate check named `CI Result` on the latest PR revision. Run it even if an earlier job fails. It passes only when change detection succeeds and every selected check passes. A failed, cancelled or unexpectedly skipped check blocks merging. Jobs deliberately excluded by change detection do not block merging.
+
+Before merging, review the changes against the linked issue's acceptance criteria. Record manual evidence, skipped checks and blockers in the PR.
