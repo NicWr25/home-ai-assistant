@@ -1,0 +1,19 @@
+# Python environments, bytecode and packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Test, analysis and coverage output
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local speech models
+*.onnx
+*.onnx.data
+ggml-*.bin

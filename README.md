@@ -2,7 +2,7 @@
 
 A modular, voice-first physical AI assistant platform for two independent households. The first deployments are intended for the project owner and an older family member who wants an accessible alternative to interacting with a smartphone.
 
-**Status** — Planning and documentation only. The [first working version](docs/ROADMAP.md#first-working-version-on-the-mac) will start with a Spanish voice turn from a Swift terminal client on the Mac. The [prototype](docs/adr/0005-prototype-hosting.md) puts the backend and speech models on a Raspberry Pi 5 and our independent LLM service on a PC. The Mac and future ESP32-S3 clients will share one backend API.
+**Status** — Project Foundation is underway. The [first working version](docs/ROADMAP.md#first-working-version-on-the-mac) will start with a Spanish voice turn from a Swift terminal client on the Mac. The [prototype](docs/adr/0005-prototype-hosting.md) puts the backend and speech models on a Raspberry Pi 5 and our independent LLM service on a PC. The Mac and future ESP32-S3 clients will share one backend API.
 
 ## Product direction
 
@@ -16,6 +16,8 @@ A modular, voice-first physical AI assistant platform for two independent househ
 Troko ([trokotec.com](https://www.trokotec.com)) is a product inspiration only; design original visuals, behavior, and implementation.
 
 ## Repository structure
+
+We develop the components together in one repository so we can review changes across the system. We plan to move components into separate repositories as they mature. Each component therefore owns its dependencies, configuration, tests and build instructions, and communicates with other components through documented APIs.
 
 We add directories as work on each part of the monorepo begins.
 
@@ -34,6 +36,12 @@ home-ai-assistant/
 ```
 
 Place tests directly in `tests/` at the narrowest level that covers what they exercise — a module, a component or the whole repository. See [test placement](docs/TESTING.md#test-placement) for examples and [selective CI](docs/TESTING.md#ci-foundation-project-foundation) for the checks that apply to each pull request.
+
+## Local configuration
+
+Configure each component independently. Document its settings in its own README. When using environment files, commit a component-level `.env.example` with safe defaults and blank credential fields. Use a local `.env` in that directory for development overrides. No component requires a root `.env`. Keep real secrets and household data outside the agent's workspace and environment under the [privacy rules](docs/SECURITY.md).
+
+The root `.gitignore` covers shared exclusions such as local settings, credentials and runtime data. Keep language and framework rules in each component's `.gitignore`. The backend and inference service deliberately repeat Python rules so both retain them after a split. When extracting a component, carry over the applicable shared exclusions before adding local files.
 
 ## Development commands
 
