@@ -45,7 +45,19 @@ The root `.gitignore` covers shared exclusions such as local settings, credentia
 
 ## Development commands
 
-Each component will document its native setup, build, run and test commands in its own README. As these commands become available, we'll add shortcuts to a root `justfile` using [Just](https://just.systems/man/en/). You can work on any component without installing Just or the toolchains for other components.
+The [root justfile](justfile) requires Git and [Just](https://just.systems/man/en/) 1.52.0 or newer for [default command listing](https://just.systems/man/en/listing-available-recipes.html). Tested with Just 1.60.0. On macOS, install it with `brew install just` and verify the version with `just --version`.
+
+Run these commands from the repository root.
+
+| Command | Purpose |
+|---|---|
+| `just` or `just --list` | List available recipes and their descriptions. |
+| `just check` | Run all available repository checks. Currently runs `check-diff`. |
+| `just check-diff` | Run `git diff --cached --check` and `git diff --check` to detect whitespace errors and conflict markers introduced by staged and unstaged changes. |
+
+Git skips untracked files in these checks. Stage new files before the final check.
+
+As each component gains development commands, add a local `justfile` and expose it as a [module](https://just.systems/man/en/modules.html) from the root. For example, a future `inference/justfile` could expose `just test` inside the component and `just inference test` from the root. Document the underlying native commands in the component README so it remains usable without Just.
 
 ## Dependencies
 
