@@ -16,6 +16,24 @@ Two private households share application infrastructure. Treat devices, network 
 | Abuse and cost | Bound request sizes, audio buffers, token/session limits, concurrency, retries, rate and spending. Do not expose unsecured inference or admin ports to the internet. |
 | External integration | Use official authorized APIs and minimum OAuth scopes; retain refresh credentials server-side, revoke and reauthorize safely. |
 
+## Repository safeguards
+
+Keep real configuration out of the agent's environment. Use blank credential fields in example files and synthetic calendar entries, audio and device data in tests.
+
+Exclude local data from Git and [enable the pre-commit hook](../README.md#local-secret-scanning) in each clone. Review the staged diff for private content before committing. A calendar entry can reveal a household member's routine without matching a secret pattern. GitHub secret scanning and push protection cover supported patterns. Local hooks can be skipped.
+
+To verify detection, use a disposable local repository with no remote and a synthetic value matching a supported provider format. Check that a clean commit succeeds, the synthetic finding blocks the next commit and neither output stream contains the value. Predictable sequences may go undetected.
+
+### Handling findings
+
+- **Before committing**, remove the value from the file, stage the corrected version and rerun `just scan-secrets`. If the value is already in an unpublished commit, remove it from every affected commit before pushing. Verify with `just scan-secrets-history`.
+- **After exposure**, revoke or rotate the credential at its provider immediately. Update affected services, review access logs for misuse and remove the value from code, logs and artifacts. For personal data or remaining sensitive history, restrict access and coordinate [GitHub cleanup](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) with the owner before rewriting history. Never paste the value into a ticket or chat.
+- **For a false positive**, have the owner verify the match privately. Prefer replacing the example with a blank field. If essential, document a narrowly scoped exception for the verified finding and confirm that other synthetic matches are still detected. Keep redaction enabled.
+
+### Unattended scans
+
+Use the same Gitleaks version and default rules in CI. A clean CI checkout has no staged changes. Fetch the full history and run `just scan-secrets-history` for a full scan. For a PR, use the trusted base and head commit IDs with `gitleaks git --log-opts="$BASE_SHA..$HEAD_SHA" --redact=100 --no-banner` after fetching both commits and their history. Fail the check on any nonzero exit. Keep raw diffs and unredacted reports out of CI logs and artifacts.
+
 ## Voice and data privacy
 - Local wake detection; no ambient audio continually uploaded. Physical mic mute takes priority over software state and must be obvious to user.
 - Provide notice and consent understandable to the intended user. Visiting people may speak near a shared device; device identity is not speaker verification. Resolve spoken access rules under OD-26 before enabling private calendar operations. A spoken confirmation verifies intent but cannot establish the identity of the speaker.

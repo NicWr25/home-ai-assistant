@@ -47,12 +47,28 @@ The root `.gitignore` covers shared exclusions such as local settings, credentia
 
 The [root justfile](justfile) requires Git and [Just](https://just.systems/man/en/) 1.52.0 or newer for [default command listing](https://just.systems/man/en/listing-available-recipes.html). Tested with Just 1.60.0. On macOS, install it with `brew install just` and verify the version with `just --version`.
 
+### Local secret scanning
+
+Install [Gitleaks](https://github.com/gitleaks/gitleaks) (tested with 8.30.1). On macOS, run `brew install gitleaks`. From the repository root, review the [pre-commit hook](.githooks/pre-commit) and enable it once per clone. If you already use custom Git hooks, integrate the scan into your existing setup before changing the hooks path.
+
+```sh
+gitleaks version
+git config --local core.hooksPath .githooks
+git hook run pre-commit
+```
+
+Git runs the hook on each normal commit. It scans staged changes and blocks the commit on findings, missing Gitleaks or scanner errors. See [repository safeguards](docs/SECURITY.md#repository-safeguards) for handling findings and reviewing personal data.
+
+### Commands
+
 Run these commands from the repository root.
 
 | Command | Purpose |
 |---|---|
 | `just` or `just --list` | List available recipes and their descriptions. |
-| `just check` | Run all available repository checks. Currently runs `check-diff`. |
+| `just check` | Run `check-diff` and `scan-secrets`. |
+| `just scan-secrets` | Run the pre-commit scan manually. |
+| `just scan-secrets-history` | Scan commits reachable from all locally available refs, including remote-tracking branches. |
 | `just check-diff` | Run `git diff --cached --check` and `git diff --check` to detect whitespace errors and conflict markers introduced by staged and unstaged changes. |
 
 Git skips untracked files in these checks. Stage new files before the final check.
