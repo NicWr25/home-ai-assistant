@@ -1,4 +1,5 @@
 # Local overrides and credentials
+/.codex/config.toml
 .env
 .env.*
 !.env.example

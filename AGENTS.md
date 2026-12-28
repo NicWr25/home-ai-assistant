@@ -10,6 +10,11 @@
 - Assume intermediate familiarity (2/3) with electronics and circuits, microcontrollers and embedded systems, C/C++, Python, backend development and APIs, databases, Docker/Linux/infrastructure, software architecture, machine learning and deep learning, and mathematics (linear algebra, calculus and probability).
 - Start at beginner level (1/3) for LLMs, Transformers and model inference. Build from first principles toward deeper topics using concrete examples.
 
+## Owner-only data and credentials
+- The owner enters real credentials and personal data manually or authorizes the provider's official sign-in flow. Never ask for these values in chat. Provide field names, blank templates and synthetic examples only.
+- Never generate, read, write, copy or transmit real secrets or private household data during development. Do not inspect private configuration files, dump the environment, query live calendars or use real household records as fixtures. Git-ignored files are subject to the same rule.
+- If private input is needed, explain where the owner can supply it outside the agent session. Continue with synthetic data. If sensitive content appears unexpectedly, stop handling it and alert the owner without quoting it or including it in logs, issues, commits or PRs.
+
 ## Owner-led feature development
 - During initial design, give the owner the first pass at the mental model and proposed decisions. If needed, invite their reasoning with an open question. Hold back checklists and suggested solutions unless the owner asks for guidance or delegates the design. Flag imminent harm or substantial wasted work immediately.
 - Then compare their proposal with the relevant docs, including security and privacy. Check data flow, permissions, failure modes and acceptance tests. For missed concerns, start with a concrete scenario that lets the owner reason through it. Follow up with explicit feedback on remaining gaps, consequences, alternatives and trade-offs before implementation.

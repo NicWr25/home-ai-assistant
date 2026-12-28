@@ -43,6 +43,8 @@ Configure each component independently. Document its settings in its own README.
 
 The root `.gitignore` covers shared exclusions such as local settings, credentials and runtime data. Keep language and framework rules in each component's `.gitignore`. The backend and inference service deliberately repeat Python rules so both retain them after a split. When extracting a component, carry over the applicable shared exclusions before adding local files.
 
+For local Codex development, follow the [environment file protection setup](docs/SECURITY.md#codex-environment-file-protection) in each checkout.
+
 ## Development commands
 
 The [root justfile](justfile) requires Git and [Just](https://just.systems/man/en/) 1.52.0 or newer for [default command listing](https://just.systems/man/en/listing-available-recipes.html). Tested with Just 1.60.0. On macOS, install it with `brew install just` and verify the version with `just --version`.

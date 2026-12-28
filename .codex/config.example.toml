@@ -1,0 +1,23 @@
+default_permissions = "assistant-dev"
+
+[permissions.assistant-dev]
+extends = ":workspace"
+
+[permissions.assistant-dev.filesystem."~/path/to/home-ai-assistant"]
+"**/.env" = "deny"
+# Match .env.* except the exact template name .env.example.
+"**/.env." = "deny"
+"**/.env.[!e]*" = "deny"
+"**/.env.e" = "deny"
+"**/.env.e[!x]*" = "deny"
+"**/.env.ex" = "deny"
+"**/.env.ex[!a]*" = "deny"
+"**/.env.exa" = "deny"
+"**/.env.exa[!m]*" = "deny"
+"**/.env.exam" = "deny"
+"**/.env.exam[!p]*" = "deny"
+"**/.env.examp" = "deny"
+"**/.env.examp[!l]*" = "deny"
+"**/.env.exampl" = "deny"
+"**/.env.exampl[!e]*" = "deny"
+"**/.env.example?*" = "deny"

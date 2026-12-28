@@ -24,6 +24,17 @@ Exclude local data from Git and [enable the pre-commit hook](../README.md#local-
 
 To verify detection, use a disposable local repository with no remote and a synthetic value matching a supported provider format. Check that a clean commit succeeds, the synthetic finding blocks the next commit and neither output stream contains the value. Predictable sequences may go undetected.
 
+### Codex environment file protection
+
+The [owner-only rules](../AGENTS.md#owner-only-data-and-credentials) apply to every agent. For sandboxed Codex commands, the [permission profile template](../.codex/config.example.toml) extends the normal workspace profile and denies reads and writes to `.env` and `.env.*` throughout this checkout. Keep `.env.example` editable and free of secrets.
+
+1. In a trusted checkout, copy the template to the Git-ignored `.codex/config.toml`. If local settings already exist, merge them carefully. Replace the placeholder with the absolute or home-relative path to this checkout. Anchor the rules to the repository so they cover sibling components even when Codex starts in a subdirectory. Repeat after moving the checkout or creating a worktree.
+2. Start a fresh session and verify that `assistant-dev` is active. [Codex permission profiles](https://developers.openai.com/codex/permissions/) are in beta. An untrusted project, a different selected profile or legacy sandbox settings can prevent these rules from taking effect.
+3. Before using real data, create a disposable folder with synthetic `.env`, `.env.local` and `.env.example` files. From the repository root, check that `codex sandbox -- cat <fixture>` and `codex sandbox -- touch <fixture>` fail with a permission error for the first two files and succeed for the template. Repeat the read checks from a sibling component. Template writes require a writable workspace. Verify `codex sandbox -- just check` succeeds.
+4. Repeat the access checks directly in the intended agent session without elevation. A nested CLI sandbox can pass even when the surrounding session can access the files.
+
+Only the owner should supply private values outside the agent environment. Do not approve escalated access to protected files. These rules govern sandboxed commands with this profile. They do not cover inherited environment variables, other tools or credentials exposed by a running service. Keep sensitive data outside the checkout if the active session cannot enforce the rules.
+
 ### Handling findings
 
 - **Before committing**, remove the value from the file, stage the corrected version and rerun `just scan-secrets`. If the value is already in an unpublished commit, remove it from every affected commit before pushing. Verify with `just scan-secrets-history`.
