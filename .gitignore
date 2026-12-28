@@ -1,0 +1,36 @@
+# Local overrides and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+credentials.json
+client_secret*.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local runtime data and private exports
+runtime/
+logs/
+*.log
+*.log.*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*-wal
+*.sqlite*-shm
+recordings/
+transcripts/
+backups/
+
+# Generated files shared across toolchains
+.cache/
+build/
+dist/
+*.tmp
+.DS_Store
+Thumbs.db
