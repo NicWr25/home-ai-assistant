@@ -2,7 +2,7 @@
 
 A modular, voice-first physical AI assistant platform for two independent households. The first deployments are intended for the project owner and an older family member who wants an accessible alternative to interacting with a smartphone.
 
-**Status** — Planning and documentation only. The [first working version](docs/ROADMAP.md#first-working-version-on-the-mac) will use the Mac microphone and speakers for Spanish conversation, live search, alarms, reminders and Google Calendar. The Mac and future ESP32-S3 clients will share one backend API.
+**Status** — Planning and documentation only. The [first working version](docs/ROADMAP.md#first-working-version-on-the-mac) will start with a Spanish voice turn from a Swift terminal client on the Mac. The [prototype](docs/adr/0005-prototype-hosting.md) puts the backend and speech models on a Raspberry Pi 5 and our independent LLM service on a PC. The Mac and future ESP32-S3 clients will share one backend API.
 
 ## Product direction
 

@@ -2,7 +2,7 @@
 
 ## Two levels of replaceability
 
-1. Pipeline engine: independently select STT, LLM, TTS and associated audio codecs/format adapters. Candidate first stack: local Whisper variant, Ollama serving a small open-weight model, Piper or another suitable TTS. These are examples, not commitments.
+1. Pipeline engine: independently select STT, LLM, TTS and associated audio codecs/format adapters. Start with [Whisper via whisper.cpp and Piper on the Pi](adr/0006-voice-clients.md) and [our own LLM service on the PC](adr/0005-prototype-hosting.md). Keep model sizes and voice selection open until measured.
 2. Full conversation engine: replace the modular pipeline with a native audio-to-audio realtime adapter (e.g. OpenAI Realtime or equivalent). Preserve firmware protocol, domain services, context policy and device configuration; recognize that engine capabilities may differ.
 
 A ChatGPT Plus consumer subscription does not imply API credits for a custom app. Verify current account terms, API access, realtime capabilities, prices and data-use terms from official provider docs before using any commercial service. No paid provider has been selected.
@@ -24,6 +24,10 @@ flowchart TD
   V --> D[Deterministic tool service]
   D --> RR[Verified result returned to engine]
 ```
+
+## Delivery order
+
+First validate a spoken Spanish exchange without tools. Preserve streaming, cancellation, context and tool events in the contract. Validate tool requests and results next, then integrate real actions. Apple Foundation Models remains a possible Mac-hosted experiment outside the initial topology. Never switch providers implicitly.
 
 ## Conversation contract (conceptual, not implemented)
 

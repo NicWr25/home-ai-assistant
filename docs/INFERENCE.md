@@ -4,7 +4,7 @@
 
 Build an independent model-serving system for pretrained open-weight models alongside the Mac voice assistant. Integrating it as a selectable provider is a goal for the Mac demonstration. Both physical MVPs must also work with an alternative provider. Use existing runtimes for mathematical operations; do not train a model or write GPU kernels/Transformer runtime from scratch in the initial scope.
 
-The service is another LLM provider behind the router, alongside Ollama, self-hosted endpoints and commercial APIs. It can be deployed locally or remotely, tested independently, and reused by unrelated apps. Keep domain memory, household tools and device logic out of inference.
+The [initial LLM provider](adr/0005-prototype-hosting.md) runs on the PC and serves the Raspberry Pi backend. Choose the model, runtime, API format and generation internals during implementation. It can be deployed locally or remotely, tested independently, and reused by unrelated apps. Keep domain memory, household tools and device logic out of inference.
 
 ## Proposed service layers
 
@@ -31,7 +31,7 @@ Collect a reproducible baseline with an existing runtime (e.g. Ollama) in parall
 1. Load a small licensed model, tokenize with appropriate chat template, run deterministic generation and understand logits.
 2. Add generation settings, stopping, token streaming, error handling and cancellation; compare use of runtime generation vs educational loop.
 3. Deliver independent API and adapter contract tests; expose as selectable provider to router.
-4. Benchmark against Ollama and optimized runtimes; evaluate KV cache, quantization, concurrent requests, batching and performance.
+4. Benchmark against a selected baseline and optimized runtimes; evaluate KV cache, quantization, concurrent requests, batching and performance.
 5. Document native/local vs container deployment constraints (including GPU acceleration), reproducible startup and measured trade-offs.
 
 ## Benchmark plan
@@ -55,4 +55,4 @@ Use same model/tokenizer/chat template/quantization where possible, fixed input 
 - MacBook Air (verified locally via `system_profiler` and `sysctl`) — Apple M4, 10 CPU cores (4 performance and 6 efficiency), 8 GPU cores and 16 GB unified memory.
 - Linux/NVIDIA PC and Raspberry Pi 5 — specifications pending.
 
-Use the MacBook Air to test local inference. See [hosting options](ARCHITECTURE.md#hosting-options-not-decided) for continuous operation. Model compatibility and performance remain untested. Use compact quantized models for experimentation and evaluate resource contention with STT/TTS. Define initial model and hosting in a spike. No infrastructure purchase authorized.
+Use the MacBook Air only as the prototype client. Benchmark inference on the PC with speech processing on the Pi. See [hosting options](ARCHITECTURE.md#hosting-options-not-decided) for continuous operation. Model compatibility and performance remain untested. Use compact quantized models for experimentation and evaluate resource contention with STT/TTS. Compare alternative placements after measuring the initial configuration. No infrastructure purchase authorized.

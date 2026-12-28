@@ -5,7 +5,7 @@ Requirements are traceable to test cases and issues. Deterministic business rule
 
 | Layer | Strategy |
 |---|---|
-| Domain/unit | Schedule creation/modification, local time/recurrence, permissions, memory filtering, route and budget policy, confirmations/idempotency; Pytest proposed |
+| Domain/unit | Schedule creation/modification, local time/recurrence, permissions, memory filtering, route and budget policy, confirmations/idempotency; pytest |
 | Provider contracts | STT/LLM/TTS engines and tool call adapters, fake stream/error/cancellation; golden protocol fixtures, capability negotiation |
 | Integration | Backend/API, DB/migrations, scheduler, device authentication, external adapter mocks, reconnect and two-device isolation |
 | System/E2E | Simulated device sends audio/control and receives state/audio, mocked and opt-in real engine runs; admin workflows and access denial |
@@ -16,6 +16,8 @@ Requirements are traceable to test cases and issues. Deterministic business rule
 | Usability | Consent-based testing with target users, simple representative tasks, independently recover from errors |
 
 ## Mac prototype checks
+
+For the first exchange, verify local wake detection, silence handling and Spanish playback across the [three hosts](adr/0005-prototype-hosting.md). Test quiet speech and mid-sentence pauses. Confirm that idle microphone audio stays on the client and that a PC outage cannot trigger an unapproved fallback. The checks below also cover later increments.
 
 Use synthetic audio and fake providers in CI. Run live microphone, speaker, search and calendar checks separately with explicit approval. Reuse the same session fixtures for the Mac and ESP32-S3 clients, including late audio after cancellation and duplicate alert acknowledgements.
 
@@ -63,4 +65,4 @@ Prepare a synthetic Spanish/Rioplatense evaluation corpus: simple facts, multi-t
 Use regression gates for exact policies and task score thresholds set after baseline measurements. Use fakes for regular CI; live providers only with owner authorization, capped spend, no real user data. Hardware and real user evaluation are opt-in manual gates. Do not conflate intent recognition with confirmed physical outcomes.
 
 ## CI foundation (Project Foundation)
-Run host firmware tests with Unity and CTest when firmware work starts. Reserve ESP-IDF Unity on-device checks for hardware runs. Prepare checks relevant to introduced components including formatting/lint/type checks, unit tests, secret scanning, Markdown/link validation, reproducible builds and dependency/license review. Pin toolchain versions after selection. Never make hardware or paid-API tests required in ordinary CI. Report skipped checks and blockers.
+Use GitHub Actions with uv, pytest, Ruff and Pyright for Python. Run host firmware tests with Unity and CTest when firmware work starts. Reserve ESP-IDF Unity on-device checks for hardware runs. Prepare checks relevant to introduced components including formatting/lint/type checks, unit tests, secret scanning, Markdown/link validation, reproducible builds and dependency/license review. Pin toolchain versions after selection. Never make hardware or paid-API tests required in ordinary CI. Report skipped checks and blockers.

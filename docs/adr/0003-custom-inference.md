@@ -13,3 +13,5 @@
 **Validation:** RA-12 and RA-10; INFERENCE.md.
 
 **Scheduling update (2026-12-27).** The [Mac prototype plan](../ROADMAP.md#first-working-version-on-the-mac) replaces the original sequencing assumption above. Develop the inference service alongside the assistant and demonstrate it through a selectable adapter. The independent service boundary and household MVP requirements remain unchanged.
+
+**Prototype update (2026-12-28).** [ADR 0005](0005-prototype-hosting.md) selects our PC-hosted service as the initial provider. An existing provider is optional for comparison.

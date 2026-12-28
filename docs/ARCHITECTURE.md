@@ -2,31 +2,33 @@
 
 ## Direction and status
 
-Agreed: modular, provider-neutral platform, hybrid local/cloud AI, shared physical firmware and independently configurable devices. The modular backend is agreed. Packaging it as a single deployable application remains [proposed](adr/0004-modular-monolith.md). The optional inference service stays independent. Keep separate deployable components only where they have clear responsibilities. No hosting or technology version is fixed.
+Agreed: modular, provider-neutral platform, hybrid local/cloud AI, shared physical firmware and independently configurable devices. The modular backend is agreed. Packaging it as a single deployable application remains [proposed](adr/0004-modular-monolith.md). The optional inference service stays independent. Keep separate deployable components only where they have clear responsibilities. The prototype has an initial [host assignment](adr/0005-prototype-hosting.md). Permanent hosting still depends on measurements.
 
 ```mermaid
 flowchart TD
-  MAC[Mac voice client] -->|Secure session and events| B
-  A[ESP32 device A] -->|Secure session and events| B[Backend API and device gateway]
-  C[ESP32 device B] -->|Secure session and events| B
-  W[Admin web] -->|Authenticated admin API| B
+  MAC[Swift CLI on Mac] <-->|Persistent WSS| B[Python backend on Raspberry Pi 5]
+  A[ESP32 device A] <-->|Persistent WSS| B
+  C[ESP32 device B] <-->|Persistent WSS| B
+  W[Admin web] -->|REST over HTTPS| B
   B --> O[Conversation and policy orchestration]
   O --> E[Conversation engine ports]
   E --> P[Modular audio pipeline]
   E --> R[Native speech-to-speech adapter]
   P --> M[Model router]
   M --> L[Local or self-hosted models]
-  M --> I[Optional custom inference service]
+  M --> I[Initial inference service on PC]
   M --> X[Commercial model API]
   R --> Y[Realtime provider]
   O --> D[Deterministic tools and domain services]
-  D --> S[(Application database)]
+  D --> S[(PostgreSQL)]
   D --> K[External calendar / IoT / web / music adapters]
 ```
 
 ## First client on the Mac
 
-The Mac client and backend can run on the same computer during development. Use the same authenticated, streaming API intended for the ESP32-S3 from the first conversation. Keep microphones, speakers and interaction controls behind client-specific code. A terminal interface is an option. Client language, transport and permanent hosting remain open.
+The Mac runs only the [voice client](adr/0006-voice-clients.md). For the first turn, AVAudioEngine captures audio and Vosk detects a Spanish wake phrase locally. Silero VAD reports speech activity. After activation the client streams audio to the Pi and signals the end of the turn after sustained silence. The Pi transcribes with whisper.cpp, requests a response from the PC and uses Piper to return Spanish audio for playback. The WebSocket stays connected between conversations.
+
+## Later tool-enabled turns
 
 For example, when the user says “Recordame llamar a las cinco”, the client streams audio to the backend. The conversation engine interprets the request. The backend resolves ambiguity, checks permissions and saves the reminder before confirming it in Spanish. At delivery time the backend sends the alert to the connected client and tracks acknowledgement. The client never needs calendar credentials or a local scheduler.
 
@@ -58,11 +60,13 @@ home-ai-assistant/
 
 Suggested backend organization: domain, application (conversation, memory, scheduling, integrations, tools), ports (conversation engine, STT, LLM, TTS, repositories), adapters (providers, pipeline, realtime, persistence, integrations), infrastructure/API, composition/configuration. Adopt only modules needed by initial work; avoid empty architectural scaffolding unless useful.
 
-## Device protocol (proposed)
+## Client protocol
 
-Use WSS for bidirectional session events/audio and HTTPS for provisioning, configuration, administration, health and session recovery. Validate alternatives in a spike. Establish a versioned provider-neutral protocol with a device-authenticated session, correlation IDs, negotiated audio format, capabilities, sequencing, bounded buffers and backpressure. Define session start, audio chunks, speech start/end, listening/processing/speaking states, playback audio, cancellation/interrupt, completed/error events and reconnect. Binary frames may carry audio; control events are structured. A first prototype may use 16 kHz mono PCM for input if supported, but negotiate format and measure bandwidth before freezing it; output may differ. Never leak model-specific payloads to firmware.
+Use [persistent WSS and administrative HTTPS REST](adr/0007-client-transport.md). Keep the socket alive during idle periods and detect disconnections with heartbeats. Reconnect with backoff and authenticate again.
 
-Use explicit cancellation propagation and discard late audio on interrupted turns. A reliable tool action already committed cannot be undone merely by cancelling generation; report definitive state and do not retry without an idempotency policy. Start with push-to-talk audio transport and evolve to local wake + VAD + streaming and natural barge-in.
+**Protocol details to validate (OD-07).** Establish a versioned provider-neutral protocol with a device-authenticated session, correlation IDs, negotiated audio format, capabilities, sequencing, bounded buffers and backpressure. Define session start, audio chunks, speech start/end, listening/processing/speaking states, playback audio, cancellation/interrupt, completed/error events and reconnect. Binary frames may carry audio; control events are structured. A first prototype may use 16 kHz mono PCM for input if supported, but negotiate format and measure bandwidth before freezing it; output may differ. Never leak model-specific payloads to firmware.
+
+Use explicit cancellation propagation and discard late audio on interrupted turns. A reliable tool action already committed cannot be undone merely by cancelling generation; report definitive state and do not retry without an idempotency policy. Reserve cancellation in the first contract. Add user interruption and adaptive turn detection after the basic spoken exchange.
 
 ## Connected scheduling
 
@@ -87,21 +91,18 @@ The planned backend will expose a provider-neutral calendar interface for readin
 
 User (identity independent from hardware) owns UserProfile, Memory, Integration and ScheduledEvent; User can have multiple Device registrations, one assigned primary user per device initially. Device has sessions/conversations and credentials; Conversation has ordered Messages or normalized turn records. ScheduledEvent distinguishes alarm, reminder and recurrence; calendar events are provider-authoritative where applicable, not silently duplicated as personal alarms. Integration credentials are encrypted and user-scoped. Separate operational state from semantic memory. Do not commit private sample data or freeze SQL schema before the relevant domain and storage decisions.
 
-## Firmware decisions
+## Technology decisions
 
-Use C++ with ESP-IDF and its integrated FreeRTOS. Build with CMake and Ninja through `idf.py`. Run host tests with Unity and CTest and device tests with ESP-IDF Unity. Evaluate ESP-SR or alternatives for Spanish wake detection and voice activity detection on hardware. Display library and toolchain versions remain open.
-
-## Candidate technology stack
-
-| Area | Initial proposal | Alternative / validation |
+| Area | Selected approach | Decision |
 |---|---|---|
-| Backend | Python / FastAPI | Async streaming behavior and integration tests |
-| Database | PostgreSQL | SQLAlchemy + Alembic proposed; schema after domain design |
-| Admin | React + TypeScript | Scope UI to necessary operations |
-| Transport | WSS + HTTPS REST | Evaluate streaming, TLS, serialization, reconnection |
-| Backend tests | Pytest | Fake providers and shared client contract tests |
-| Infrastructure | Docker, GitHub Actions | Hardware-specific local runtimes may require native tooling |
-| AI | Ollama initially; Whisper-family STT; Piper or equivalent TTS | See AI.md and INFERENCE.md |
+| Voice clients | Swift CLI with AVAudioEngine, Vosk and Silero VAD. ESP32-S3 uses WakeNet for activation. | [Voice boundaries](adr/0006-voice-clients.md) |
+| Backend | Python, FastAPI and Uvicorn | [Backend](adr/0008-python-backend.md) |
+| Business data | PostgreSQL, SQLAlchemy 2.x, Psycopg 3 and Alembic | [Persistence](adr/0009-persistence.md) |
+| Observability | OpenTelemetry GenAI, Prometheus, Grafana, Python logging, Loki and Arize Phoenix | [Telemetry](adr/0010-observability.md) |
+| Development and deployment | uv, pytest, Ruff, Pyright, GitHub Actions, Docker | [Tooling](adr/0011-development-and-deployment.md) |
+| Firmware | C++, ESP-IDF, FreeRTOS, CMake and Ninja via `idf.py`, Unity and CTest | [Firmware builds and tests](adr/0011-development-and-deployment.md) |
+
+The administrative UI stack remains open. React and TypeScript are candidates. Decide whether the panel needs its own event stream after evaluating Grafana.
 
 Defer Redis, message broker, K8s, independent vector store and LangGraph unless measured requirements justify them.
 
@@ -111,7 +112,7 @@ For each household, distinguish the device, a host on its home network, an owner
 
 ## Hosting options (not decided)
 
-- Use the MacBook Air for the first voice client, backend development and local inference experiments. The Raspberry Pi 5 and Linux/NVIDIA PC are candidates for continuous operation. Hosting and inference placement for daily use remain open. Compare real RAM, GPU compatibility, power, thermals and concurrency.
+- Evaluate the Pi backend and PC inference service under sustained load before relying on either for continuous operation. Hosting and inference placement for daily use remain open. Compare real RAM, GPU compatibility, power, thermals and concurrency.
 - Home/self-hosted: shared backend on an always-on host; private secure reachability from both locations; avoid direct unauthenticated port forwarding. Assess outage/power maintenance and backups.
 - Cloud: managed or VM backend plus self-hosted/cloud inference, paid only after approval.
 - Hybrid: keep application/backend or selected inference local, use permitted external API for difficult requests. Distinguish location of STT, LLM, TTS and application data; local LLM alone does not imply local audio.

@@ -29,7 +29,7 @@ The family MVP requires live web search (RF-18). Prioritize it over reminders an
 
 ## Scope
 
-**Mac prototype.** Use the Mac microphone and speakers to talk to the assistant in Spanish, ask follow-ups and interrupt replies. Run the everyday tasks above through the shared backend, including connected alerts. Integrate our own inference service as a selectable provider. See the [first demonstration](ROADMAP.md#first-working-version-on-the-mac).
+**Mac prototype.** Start with a hands-free Spanish exchange using the Mac as the terminal client. Add follow-ups, then tool calling and everyday tasks through the Pi backend. Test interruption separately after the basic flow works. See the [first demonstration](ROADMAP.md#first-working-version-on-the-mac).
 
 **Physical prototype.** Connect the ESP32-S3 to the same API. Start with button activation, then verify wake-word activation, animated states, follow-ups and interruption on hardware. Measure natural voice interruption separately from explicit stop controls.
 

@@ -30,5 +30,9 @@ Read-only vs state-changing and sensitive tool policies must be explicit and enf
 ## Reliability and accessibility
 This is a personal assistant, not an emergency response, medical alarm or safety-critical system. Important appointments and alerts should retain a reliable independent reminder channel when appropriate. Explain during setup that alarms and reminders may be missed if power, internet or backend service is unavailable. Review the local storage and encryption design before enabling RF-31. Ensure a manual stop/mute and accessible physical controls. For older-user installation require owner/user consent, clear operation, tested alarms, quiet-hour policy, volume bounds, safe power supply/enclosure, recovery plan and documented support process.
 
+## Observability boundaries
+
+The Pi and PC are separate processing destinations. Check the originating household policy before sending inference input or exporting telemetry. Restrict access to dashboards, logs and traces. Use synthetic conversations for debugging. Verify that automatic instrumentation and error paths omit sensitive content before enabling exports. Decide retention and forwarding under [OD-27](OPEN_DECISIONS.md).
+
 ## Review gates
 Before public push: inspect files and history for personal data and secrets, review license/third-party assets. Before remote access: auth/TLS/isolation negative tests and documented credential recovery. Before using a provider: verify official capabilities, privacy and cost terms, opt-in and quotas. Before overnight/unattended deployment: test hardware safety, power, offline time, renewals, restart/reconnect and OTA recovery. No changes to real accounts or home devices during documentation preparation.

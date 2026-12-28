@@ -1,16 +1,16 @@
 # Roadmap and Project Management
 
-The first working assistant will run on the Mac. The ESP32-S3 clients will later use the same backend API. The two household devices remain the product goal.
+The [first prototype](adr/0005-prototype-hosting.md) uses a Mac voice client, Raspberry Pi backend and PC inference service. The ESP32-S3 clients will later use the same backend API. The two household devices remain the product goal.
 
 ## First working version on the Mac
 
 Aim to demonstrate the following before January 4, 2027. This is a learning and delivery target. Individual milestones have no due dates.
 
-- **Conversation.** Speak Spanish into the Mac, hear a Spanish reply, ask a follow-up without reactivating and interrupt playback. Trace one turn through recognition, model inference, tool calls and speech synthesis.
+- **Conversation.** Say the Spanish wake phrase, ask a question and pause. Hear the reply on the Mac. Trace recognition, inference and synthesis. Test follow-ups within a session. Add interruption and adaptive turn detection later.
 - **Everyday tasks.** Ask a time-sensitive question and verify the answer against a live source. Manage alarms, reminders and Google Calendar events by voice. Check the saved state and hear connected alerts. Exercise lookup failures, ambiguous dates and retries.
 - **Model inference.** Run our own inference service independently and select it through the backend. Trace one prompt through tokenization, embeddings, positional information, multi-head attention, logits and sampling. Compare prefill and decoding, then measure how KV caching and quantization affect latency and memory.
 
-Prioritize AI Platform, Model Inference and Assistant Features. Build only the parts of Project Foundation, Backend Core and Mac Client needed to run and test that flow. An existing provider can support conversation while the independent service takes shape. The two efforts can proceed in parallel.
+Prioritize AI Platform, Model Inference and Assistant Features. Build only the parts of Project Foundation, Backend Core and Mac Client needed to run and test that flow. Start the PC inference service early. Test the backend against a fake adapter while the service takes shape. Validate conversation before tool calling, then add real integrations.
 
 ## Work areas
 
@@ -32,7 +32,7 @@ Prioritize AI Platform, Model Inference and Assistant Features. Build only the p
 
 ## Dependencies and release scope
 
-- Agree on shared session behavior before integrating clients. The transport remains open under OD-07. Apply authentication, isolation, privacy and budget checks from the first relevant request.
+- Agree on shared session behavior before integrating clients. The [transport](adr/0007-client-transport.md) is selected. Audio framing and recovery details remain open under OD-07. Apply authentication, isolation, privacy and budget checks from the first relevant request.
 - Prioritize live search over reminders and calendar actions. Use Google Calendar first. Resolve spoken access rules before private calendar operations and validate a second adapter before claiming multi-provider support (OD-26, OD-09).
 - The Mac demonstration does not validate physical controls, wake detection, acoustics or unattended delivery. Use the [hardware checks](HARDWARE.md) and [connectivity spike](https://github.com/NicWr25/home-ai-assistant/issues/1) to evaluate the devices and hosting options.
 - The [personal and family MVPs](PRODUCT.md#scope) retain their physical acceptance criteria. Neither depends on the custom inference service. Keep [offline operation](ARCHITECTURE.md#future-offline-operation) deferred beyond both MVPs. Later integrations remain in the product scope.
