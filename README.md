@@ -110,6 +110,7 @@ CI reads the same version declarations as local development. Make upgrades expli
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones, exit criteria and project management |
 | [docs/OPEN_DECISIONS.md](docs/OPEN_DECISIONS.md) | Unresolved decisions and validation experiments |
 | [docs/adr/](docs/adr/) | Architecture decision records |
+| [CI failure test](docs/intentional-missing-link.md) | Temporary broken link for PR #11 |
 
 ## Getting started
 
